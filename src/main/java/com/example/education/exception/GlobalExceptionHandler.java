@@ -30,14 +30,60 @@ public class GlobalExceptionHandler {
 
         return errors;
     }
+
     @ExceptionHandler(StudentNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public Map<String, String> handleStudentNotFound(
             StudentNotFoundException exception) {
 
+        return createErrorResponse(exception.getMessage());
+    }
+
+    @ExceptionHandler(TeacherNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, String> handleTeacherNotFound(
+            TeacherNotFoundException exception) {
+
+        return createErrorResponse(exception.getMessage());
+    }
+
+    @ExceptionHandler(CourseNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, String> handleCourseNotFound(
+            CourseNotFoundException exception) {
+
+        return createErrorResponse(exception.getMessage());
+    }
+
+    @ExceptionHandler(EnrollmentNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, String> handleEnrollmentNotFound(
+            EnrollmentNotFoundException exception) {
+
+        return createErrorResponse(exception.getMessage());
+    }
+
+    @ExceptionHandler(ExamNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, String> handleExamNotFound(
+            ExamNotFoundException exception) {
+
+        return createErrorResponse(exception.getMessage());
+    }
+
+    @ExceptionHandler(GradeNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, String> handleGradeNotFound(
+            GradeNotFoundException exception) {
+
+        return createErrorResponse(exception.getMessage());
+    }
+
+    private Map<String, String> createErrorResponse(String message) {
+
         Map<String, String> error = new HashMap<>();
 
-        error.put("error", exception.getMessage());
+        error.put("error", message);
 
         return error;
     }

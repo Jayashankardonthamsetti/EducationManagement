@@ -4,9 +4,6 @@ import java.util.List;
 
 import jakarta.validation.Valid;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,7 +12,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.education.dto.StudentRequestDTO;
@@ -155,45 +151,5 @@ public class StudentController {
         studentService.deleteStudent(id);
 
         return ResponseEntity.noContent().build();
-    }
-
-    @Operation(
-        summary = "Search students by name",
-        description = "Finds students whose names contain the given text"
-    )
-    @ApiResponses({
-        @ApiResponse(
-            responseCode = "200",
-            description = "Search completed successfully"
-        )
-    })
-    @GetMapping("/search")
-    public ResponseEntity<List<Student>> searchStudents(
-            @RequestParam String name) {
-
-        List<Student> students =
-                studentService.searchStudents(name);
-
-        return ResponseEntity.ok(students);
-    }
-
-    @Operation(
-        summary = "Get students with pagination",
-        description = "Returns students using pagination and sorting"
-    )
-    @ApiResponses({
-        @ApiResponse(
-            responseCode = "200",
-            description = "Students retrieved successfully"
-        )
-    })
-    @GetMapping("/page")
-    public ResponseEntity<Page<Student>> getStudents(
-            @PageableDefault(size = 5) Pageable pageable) {
-
-        Page<Student> students =
-                studentService.getStudents(pageable);
-
-        return ResponseEntity.ok(students);
     }
 }
